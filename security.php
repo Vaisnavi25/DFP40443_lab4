@@ -14,3 +14,20 @@ function csrfToken(): string
 
     return $_SESSION['csrfToken'];
 }
+
+// Check the submitted token
+function isValidToken(string $token): bool
+{
+    return hash_equals(csrfToken(), $token);
+}
+
+// Generate a new CAPTCHA question
+function newCaptcha(): string
+{
+    $first = random_int(1, 9);
+    $second = random_int(1, 9);
+
+    $_SESSION['captchaAnswer'] = $first + $second;
+
+    return "$first + $second";
+}
