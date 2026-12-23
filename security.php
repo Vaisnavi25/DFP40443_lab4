@@ -31,3 +31,14 @@ function newCaptcha(): string
 
     return "$first + $second";
 }
+
+// Check the CAPTCHA answer once
+function isCorrectCaptcha(string $answer): bool
+{
+    $correct = $_SESSION['captchaAnswer'] ?? null;
+
+    unset($_SESSION['captchaAnswer']);
+
+    return $correct !== null
+        && $answer === (string) $correct;
+}
