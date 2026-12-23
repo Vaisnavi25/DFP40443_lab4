@@ -15,3 +15,12 @@ $rating = filter_input(
     FILTER_VALIDATE_INT,
     ['options' => ['min_range' => 1, 'max_range' => 5]]
 );
+
+// Process submitted form
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    // Check CSRF token
+    if (!isValidToken((string) ($_POST['token'] ?? ''))) {
+        http_response_code(403);
+        exit('Invalid request. Please open the form again.');
+    }
