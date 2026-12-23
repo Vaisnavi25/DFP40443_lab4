@@ -24,3 +24,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         http_response_code(403);
         exit('Invalid request. Please open the form again.');
     }
+
+// Validate name
+    if ($name === '' || mb_strlen($name) > 50) {
+        $errors[] = 'Please enter a name (maximum 50 characters).';
+    }
+
+    // Validate email
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = 'Please enter a valid email address.';
+    }
+
+    // Validate rating
+    if ($rating === false || $rating === null) {
+        $errors[] = 'Please enter a rating from 1 to 5.';
+    }
+
+    // Validate CAPTCHA
+    if (!isCorrectCaptcha(trim((string) ($_POST['captcha'] ?? '')))) {
+        $errors[] = 'Incorrect CAPTCHA answer.';
+    }
+
+    // Check if all validations passed
+    $success = empty($errors);
+}
+?>
