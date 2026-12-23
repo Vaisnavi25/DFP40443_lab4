@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Forged Form Test</title>
+</head>
+<body>
+
+    <!-- Simulates a forged form without a CSRF token -->
+    <form method="post" action="feedback.php">
+
+        <input type="hidden" name="name" value="Attacker">
+
+        <input type="hidden" name="rating" value="1">
+
+        <button type="submit">Claim Your Prize</button>
+
+    </form>
+
+</body>
+</html>
